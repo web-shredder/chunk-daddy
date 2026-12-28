@@ -3,6 +3,7 @@
  * Manages the optimization workflow for individual queries
  */
 
+import { getFunctionAuthHeader } from "@/lib/functionAuth";
 import { useState, useCallback, useEffect } from 'react';
 import { toast } from 'sonner';
 import type { QueryWorkItem, QueryOptimizationState, QueryScores } from '@/types/coverage';
@@ -67,7 +68,7 @@ export function useQueryOptimization({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': await getFunctionAuthHeader(),
         },
         body: JSON.stringify({
           type: 'generate_analysis_prompt',
@@ -173,7 +174,7 @@ export function useQueryOptimization({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': await getFunctionAuthHeader(),
         },
         body: JSON.stringify({
           type: 'generate_gap_brief',
@@ -282,7 +283,7 @@ export function useQueryOptimization({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': await getFunctionAuthHeader(),
         },
         body: JSON.stringify({
           type: 'optimize_single_chunk',
@@ -392,7 +393,7 @@ export function useQueryOptimization({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': await getFunctionAuthHeader(),
         },
         body: JSON.stringify({
           type: 'generate_gap_content',
@@ -502,7 +503,7 @@ export function useQueryOptimization({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': await getFunctionAuthHeader(),
         },
         body: JSON.stringify({
           type: 'score_content',

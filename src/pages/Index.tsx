@@ -1,3 +1,4 @@
+import { getFunctionAuthHeader } from "@/lib/functionAuth";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
@@ -506,7 +507,7 @@ const Index = () => {
           const response = await fetch(`${supabaseUrl}/functions/v1/optimize-content-stream`, {
             method: 'POST',
             headers: {
-              'Authorization': `Bearer ${supabaseKey}`,
+              'Authorization': await getFunctionAuthHeader(),
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
@@ -594,7 +595,7 @@ const Index = () => {
         const response = await fetch(`${supabaseUrl}/functions/v1/optimize-content-stream`, {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${supabaseKey}`,
+            'Authorization': await getFunctionAuthHeader(),
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -711,7 +712,7 @@ const Index = () => {
         const response = await fetch(`${supabaseUrl}/functions/v1/optimize-content-stream`, {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${supabaseKey}`,
+            'Authorization': await getFunctionAuthHeader(),
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -834,7 +835,7 @@ const Index = () => {
         const verifyResponse = await fetch(`${supabaseUrl}/functions/v1/optimize-content-stream`, {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${supabaseKey}`,
+            'Authorization': await getFunctionAuthHeader(),
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(verificationPayload),

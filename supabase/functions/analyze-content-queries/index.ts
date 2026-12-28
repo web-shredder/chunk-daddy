@@ -20,10 +20,40 @@ type GoogleVariantType =
   | 'SPECIFICATION'     // Narrower, more detailed versions
   | 'CLARIFICATION';    // Disambiguation queries
 
+// Every caller must be a signed-in user. The publishable key alone is not enough:
+// it is public, so without this check anyone could run these functions on our AI keys.
+async function requireUser(req: Request): Promise<Response | null> {
+  const unauthorized = () =>
+    new Response(JSON.stringify({ success: false, error: 'Sign in required' }), {
+      status: 401,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  const authHeader = req.headers.get('Authorization') ?? '';
+  const supabaseUrl = Deno.env.get('SUPABASE_URL');
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!authHeader.startsWith('Bearer ') || !supabaseUrl || !anonKey) return unauthorized();
+  try {
+    const res = await fetch(`${supabaseUrl}/auth/v1/user`, {
+      headers: { Authorization: authHeader, apikey: anonKey },
+    });
+    if (!res.ok) {
+      await res.text();
+      return unauthorized();
+    }
+    const user = await res.json();
+    return user?.id ? null : unauthorized();
+  } catch {
+    return unauthorized();
+  }
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const authError = await requireUser(req);
+  if (authError) return authError;
 
   const startTime = Date.now();
   const TIMEOUT_THRESHOLD_MS = 85000; // 85 seconds

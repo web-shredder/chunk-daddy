@@ -1,3 +1,4 @@
+import { getFunctionAuthHeader } from "@/lib/functionAuth";
 import { useState, useCallback, useRef } from 'react';
 import type { LayoutAwareChunk, ChunkerOptions } from '@/lib/layout-chunker';
 import type {
@@ -129,7 +130,7 @@ export function useStreamingAnalysis() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': await getFunctionAuthHeader(),
           'apikey': supabaseKey,
         },
         body: JSON.stringify({
