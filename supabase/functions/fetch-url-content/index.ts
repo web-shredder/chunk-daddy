@@ -24,7 +24,8 @@ async function requireUser(req: Request): Promise<Response | null> {
       return unauthorized();
     }
     const user = await res.json();
-    return user?.id ? null : unauthorized();
+    // Anonymous sign-ins do not count as a signed-in user.
+    return user?.id && !user.is_anonymous ? null : unauthorized();
   } catch {
     return unauthorized();
   }
